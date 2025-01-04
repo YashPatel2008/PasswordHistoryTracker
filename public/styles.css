@@ -1,0 +1,95 @@
+/* Global body styles */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+h2, h3 {
+  text-align: center;
+  color: #333;
+}
+
+p {
+  color: red;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Form container styles */
+#login-screen, #logged-in-screen {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  margin: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+/* Styling for the password visibility button */
+.password-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Button for password visibility (eye icon) */
+button[type="button"] {
+  position: relative;
+  right: 0px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  color: #333;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+button[type="button"]:hover {
+  color: #007bff;
+}
+
+/* Styles for the logged-in screen */
+#logged-in-screen {
+  display: none;
+}
+
+#change-password-form {
+  margin-top: 20px;
+}
+
+#password-change-error {
+  color: red;
+  text-align: center;
+  font-size: 14px;
+}

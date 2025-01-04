@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" required>
+    <div class="password-container">
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="button" onclick="togglePasswordVisibility('password')">👁️</button>
+    </div>
+    <button onclick="login(document.getElementById('username').value, document.getElementById('password').value)">Login</button>
+    <p id="login-error" style="color: red; display: none;">Invalid credentials. Please try again.</p>
+  </div>
+
+  <!-- Logged-in Screen -->
+  <div id="logged-in-screen" style="display:none;">
+    <h2 id="logged-in-username">Logged in as: <span id="username-display"></span></h2>
+    <button onclick="showChangePasswordForm()">Change Password</button>
+    <div id="change-password-form" style="display:none;">
+      <h3>Change Password</h3>
+      <div class="password-container">
+        <input type="password" id="current-password" placeholder="Current Password" required>
+        <button type="button" onclick="togglePasswordVisibility('current-password')">👁️</button>
+      </div>
+      <div class="password-container">
+        <input type="password" id="new-password" placeholder="New Password" required>
+        <button type="button" onclick="togglePasswordVisibility('new-password')">👁️</button>
+      </div>
+      <button onclick="changePassword(document.getElementById('username-display').innerText, document.getElementById('current-password').value, document.getElementById('new-password').value)">Submit</button>
+      <p id="password-change-error" style="color: red; display: none;"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
