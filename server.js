@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
@@ -9,6 +10,11 @@ const levenshtein = require('fast-levenshtein'); // Import the package
 // Initialize Express app
 const app = express();
 
+if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
+  console.error('Missing MONGO_URI or JWT_SECRET. Copy .env.example to .env and fill it in.');
+  process.exit(1);
+}
+
 // Middleware
 app.use(bodyParser.json());
 
@@ -17,7 +23,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // MongoDB connection
 mongoose.connect(
-  'mongodb+srv://FirstUserTest:thisisatest@cluster0.whn7k.mongodb.net/?retryWrites=true&w=majority',
+  process.env.MONGO_URI,
   { useNewUrlParser: true, useUnifiedTopology: true }
 )
   .then(() => console.log('MongoDB connected'))
@@ -39,7 +45,7 @@ app.post('/change-password', async (req, res) => {
 
   try {
     // Verify the token
-    const decoded = jwt.verify(token, 'your_jwt_secret');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(decoded.userId);
 
     if (!user) {
@@ -113,7 +119,7 @@ app.post('/login', async (req, res) => {
     }
 
     // Generate JWT
-    const token = jwt.sign({ userId: user._id }, 'your_jwt_secret', { expiresIn: '1h' });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
     res.json({ message: 'Login successful', token });
   } catch (error) {
     console.error('Error during login:', error);
